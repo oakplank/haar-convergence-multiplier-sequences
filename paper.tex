@@ -1,0 +1,300 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,left=1.05in,right=1.05in,top=.92in,bottom=.92in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{lmodern,microtype,xcolor}
+\usepackage[colorlinks=true,allcolors={blue!46!black},bookmarksnumbered=true,
+  pdfauthor={Jacob Branch},
+  pdftitle={The Borel complexity of Haar convergence for integer multipliers},
+  pdfsubject={Generic convergence of averaged circle dilations}]{hyperref}
+
+\newcommand{\T}{\mathbb T}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Seq}{\mathcal S}
+\newcommand{\rank}{\boldsymbol{\Pi}^{0}_{3}}
+\newcommand{\X}{X_p}
+\newcommand{\weak}{\xrightarrow{\mathrm{w}}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\DeclareMathOperator{\Clust}{Clust}
+\DeclareMathOperator{\conv}{conv}
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\newcommand{\step}[1]{\par\smallskip\noindent\textit{#1.}\enspace}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{2pt plus .4pt}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+
+\begin{document}
+\begin{center}
+  {\LARGE\bfseries The Borel complexity of Haar convergence\\[3pt]
+    for integer multipliers\par}
+  \vspace{8pt}
+  {\large Jacob Branch}\quad{\small with OpenAI Codex}\\[3pt]
+  {\small 2 December 2026}
+\end{center}
+
+\begin{abstract}
+Fix an integer \(p\ge2\). We study the increasing multiplier sequences for
+which a residual set of nonatomic \(p\)-invariant circle laws has dilation
+averages converging to Haar measure. Residuality is taken in the full space
+of invariant laws. In the finite-prefix topology these sequences form a dense,
+meager, \(\rank\)-complete set. The same complexity occurs when the two choices
+at time \(n\) are \(p^{n+1}-1\) and \(p^{n+1}+n-1\). In that family
+convergence is residual exactly when the indices using the first choice have
+density zero.
+\end{abstract}
+
+\section{The parameter and the two classifications}
+Fix an integer \(p\ge2\). Let \(\T=\mathbb R/\Z\) carry its uniform
+probability measure \(m\) (Haar measure). Put \(T_t x=tx\bmod 1\) and
+\(D_t\mu=(T_t)_*\mu\) for \(t\in\Z\). Write \(\X\) for all Borel
+probabilities \(\mu\) on \(\T\) with \(D_p\mu=\mu\). Give \(\X\) the weak
+topology, defined by integration against continuous functions.
+The maps \(T_p,T_t\) commute, so each \(D_t\) preserves \(\X\).
+Let \(\Seq\) be the space of strictly increasing integer sequences indexed by
+\(\N=\{0,1,\ldots\}\). A basic open set fixes a finite prefix.
+For \(c\in\Seq\), define
+\begin{align*}
+ A_N^c\mu&=\frac1N\sum_{n=0}^{N-1}D_{c_n}\mu \quad(N\ge1),\\
+ G_p(c)&=\{\mu\in\X:\mu\text{ gives every singleton mass zero and } A_N^c\mu\weak m\},\\
+ Y_p&=\{c\in\Seq:G_p(c)\text{ is residual in }\X\}.
+\end{align*}
+A set is \emph{nowhere dense} if its closure has empty interior. A set is
+\emph{meager} if it is a countable union of nowhere dense sets.
+A set is \emph{residual} if its complement is meager. Badea and Grivaux ask
+whether a prescribed sequence belongs to \(Y_p\) \cite[Question~5.6]{BG}.
+
+\begin{mainthm}\label{thm:rank}
+For each \(p\ge2\), the set \(Y_p\) is dense, meager and \(\rank\)-complete
+in \(\Seq\) under continuous reductions from Baire space.
+\end{mainthm}
+
+\begin{mainthm}\label{thm:near}
+For \(S\subseteq\N\) put \(c_n=p^{n+1}-1\) on \(S\) and
+\(c_n=p^{n+1}+n-1\) off \(S\). If \(S\) has density zero, every nonatomic
+\(\mu\in\X\) belongs to \(G_p(c)\). If \(S\) has positive upper density,
+\(G_p(c)\) is nowhere dense in \(\X\). Thus \(Y_p\) restricted to this
+family is \(\rank\)-complete in its relative topology.
+\end{mainthm}
+
+Here \(s_N=|S\cap[0,N)|/N\) is the fraction of marked indices.
+Density zero means \(s_N\to0\), and positive upper density means
+\(\limsup_N s_N>0\). At \(p=2\) the two unmixed sequences start \(1,3,7,15,31\)
+and \(1,4,9,18,35\). Choosing the first sequence just at square indices
+preserves convergence for every nonatomic input. Choosing it at even indices
+gives a nowhere dense set of convergent nonatomic inputs.
+The case \(c_n=3^n\) at \(p=2\) remains open.
+
+\newpage
+\section{Proof of Theorem \ref{thm:rank}}
+The space \(\X\) is closed in the compact metric space of circle probabilities.
+The space \(\Seq\) is closed in \(\Z^{\N}\), with discrete coordinates.
+Both are Polish. The nonatomic laws form a dense \(G_\delta\) in \(\X\)
+\cite[Fact~2.8]{BG}. Here \(\rank\) denotes countable intersections of countable
+unions of closed sets. Completeness means that every such subset of
+\(\N^{\N}\) is a continuous preimage of \(Y_p\).
+
+\step{An upper bound}
+Fix a metric \(d\) for the weak topology on \(\X\) and a countable basis
+\(\mathcal B\) of nonempty open sets. Using positive integers \(j,M,N\),
+membership in \(Y_p\) is equivalent to
+\begin{equation}
+\begin{gathered}
+ \forall B\in\mathcal B,\ j\ge1\quad
+ \exists V\in\mathcal B,\ V\subseteq B,\ M\ge1\\[-2pt]
+ \forall N\ge M,\ \forall\eta\in V \qquad d(A_N^c\eta,m)\le 1/j .
+\end{gathered}\label{eq:local}
+\end{equation}
+Indeed, for fixed \(c,j,M\) the tail bound defines a closed set of inputs by
+continuity. If \(G_p(c)\) is residual, the union over \(M\) covers a residual
+subset of \(B\). Since \(B\) is Baire, one tail set has interior in \(B\).
+Conversely, for fixed \(j\) the union of witnessing \(V\)'s is open dense.
+Intersect these unions over \(j\) and intersect with the nonatomic laws. Every
+input in this residual set has \(A_N^c\eta\weak m\). For fixed \(V,j,N\) the
+bound on all of \(V\) depends only on the first \(N\) multipliers. It defines a
+clopen set of sequences. Formula~\eqref{eq:local} therefore gives the upper bound.
+
+\step{A continuous reduction}
+For each \(S\subseteq\N\) define
+\[
+  L_n=p^{(n+1)^2},\qquad b_n=
+  \begin{cases}
+     L_n       & n\in S,\\
+     (n+1)L_n  & n\notin S.
+  \end{cases}
+\]
+Since \(L_{n+1}/L_n=p^{2n+3}>n+1\), every choice gives a strictly
+increasing sequence. Its \(n\)-th coordinate depends on one bit. On \(\X\),
+the two pushforwards are \(D_1\) and \(D_{n+1}\), respectively.
+
+For every nonatomic probability \(\mu\), the averages of \(D_{n+1}\mu\)
+tend to \(m\). Indeed, write \(e(y)=\exp(2\pi i y)\) and
+\(\widehat\mu(a)=\int e(ax)\,d\mu(x)\). For \(a\in\Z\setminus\{0\}\),
+the normalized geometric sums \(N^{-1}\sum_{n<N}e(a(n+1)x)\) tend to zero except at
+the finitely many \(x\) with \(ax=0\bmod 1\). Bounded convergence and density
+of trigonometric polynomials give the claim. Replacing the marked terms
+costs at most \(2\norm f_\infty s_N\) on each continuous test \(f\).
+Thus \(s_N\to0\) gives \(b\in Y_p\).
+
+If \(\limsup s_N=s>0\), then \(A_N^b\mu\ge s_N\mu\) for every \(\mu\in\X\).
+Along a subsequence with \(s_N\to s\), convergence to Haar would imply
+\(m\ge s\mu\) by testing nonnegative continuous functions. Thus \(\mu\ll m\).
+For \(a\ne0\), invariance and the Riemann--Lebesgue lemma give
+\(\widehat\mu(a)=\widehat\mu(p^ka)\to0\). Hence \(\mu=m\).
+The singleton \(\{m\}\) is nowhere dense in \(\X\), since the distinct laws
+\((1-\delta)m+\delta\delta_0\) tend to \(m\) as \(\delta\downarrow0\).
+We have reduced density zero to membership in \(Y_p\). Ki and Linton prove
+that density zero is \(\rank\)-complete \cite{KL}.
+
+\step{Density and meagerness}
+Extend any prefix by consecutive positive integers. The same geometric sum
+gives Haar convergence for every nonatomic input. For \(j\ge2\) it is also
+open dense that some prefix of length \(N\ge j\) has a fraction \(>1-1/j\)
+of its terms equal to powers of \(p\). Appending enough such powers proves density. Intersect
+over \(j\). At the selected lengths the averages tend to \(\mu\) for every
+\(\mu\in\X\), since powers of \(p\) fix \(\mu\). Haar itself always converges
+(an initial zero has vanishing weight). Thus \(G_p(c)=\{m\}\) on a residual
+set of sequences, proving meagerness.\hfill\(\square\)
+
+\newpage
+\section{Proof of Theorem \ref{thm:near}}
+Successive terms increase for every selector since
+\((p-1)p^{n+1}>n\). Write \(\Phi(S)\) for the resulting sequence.
+The following consequence of Lesigne's polynomial Wiener--Wintner theorem
+supplies the positive branch \cite[Theorem~4]{L}.
+
+\step{The polynomial drift}
+Let \(Q=p^k\) with \(k\ge1\), let \(u\in\Z\), and let \(P\in\Z[n]\) have
+degree at least one and leading coefficient \(b\). For every nonatomic
+\(\mu\in\X\), the sequence \((uQ^n+P(n))x\) is uniformly distributed modulo
+one for \(\mu\)-almost every \(x\).
+
+To see this, decompose \(\mu\) into ergodic laws for \(T_Q\).
+An ergodic law with an atom is supported on a periodic orbit. The periodic
+points lie in the countable union of the finite sets
+\(\{x:(Q^\ell-1)x=0\bmod 1\}\), \(\ell\ge1\). This union has zero
+\(\mu\)-mass. Almost every component \(\eta\) is therefore nonatomic.
+
+Fix such a component and \(a\in\Z\setminus\{0\}\). The eigenvalues of
+\(f\mapsto f\circ T_Q\) on \(L^2(\eta)\) form a countable set \(\Lambda\),
+since eigenfunctions for distinct eigenvalues are orthogonal.
+Outside a countable set of \(x\), the number \(abx\) is irrational modulo one
+and \(e(habx)\notin\Lambda\) for every nonzero integer \(h\). Each equation
+\(e(habx)=\lambda\) has finitely many solutions. Also, \(\eta\)-almost every
+\(x\) is generic for \(\eta\), meaning that its orbit averages give the
+integral of each continuous function.
+
+Lesigne's theorem holds at \emph{every} generic point for every polynomial
+phase satisfying this eigenvalue condition. At such an \(x\), take the phase
+\(ax(P(n)-P(0))\) and the continuous function \(y\mapsto e(auy)\).
+Restoring the constant factor \(e(axP(0))\) gives
+\[
+ \frac1N\sum_{n<N} e\bigl(a(uQ^n+P(n))x\bigr)\longrightarrow0 .
+\]
+Intersect over the nonzero characters \(a\). This Borel event has full
+measure on almost every component, hence under \(\mu\). Weyl's criterion
+proves uniform distribution. Bounded convergence gives weak convergence of
+the corresponding averaged laws to \(m\). Take \(Q=p,\ u=p,\ P(n)=n-1\).
+As in the proof of Theorem~\ref{thm:rank}, changing a set of terms of density
+zero preserves convergence.
+
+\step{An open obstruction at positive upper density}
+Choose \(0<d<\limsup s_N\). In any nonempty open \(B\subseteq\X\), take a
+periodic orbit law with finite support \(F\) \cite[Theorem~2.3]{BG}.
+Choose \(r>0\) so small that the closed \(2r\)-neighborhood \(C\) of the
+finite difference set \(F-F\) has \(m(C)<d/2\). Let \(U\) be the open
+\(r\)-neighborhood of \(F\). The set
+\(V=\{\mu\in B:\mu(U)>7/8\}\) is open by weak lower semicontinuity and
+contains the periodic law. Invariance gives
+\[
+ \mu\{x:x\in U,\ p^{n+1}x\in U\}>3/4
+ \qquad(\mu\in V,\ n\ge0).
+\]
+On each marked index the difference of these two points is \(c_nx\), which
+lies in \(C\) on this event. For infinitely many \(N\), \(s_N>d\), so that
+\(A_N^{\Phi(S)}\mu(C)>3d/4\) on \(V\). Weak convergence to \(m\) would give
+\(\limsup_N A_N^{\Phi(S)}\mu(C)\le m(C)<d/2\). Thus every such \(B\)
+contains an open \(V\) disjoint from \(G_p(\Phi(S))\), proving nowhere
+denseness.
+
+The map \(\Phi:2^{\N}\to\Seq\) is continuous and its preimage of \(Y_p\)
+is exactly the density-zero set. The upper bound restricts to its image.
+This proves relative completeness. The two choices agree at \(n=0\).
+Fixing that bit identifies the family with Cantor space.\hfill\(\square\)
+
+\newpage
+\section{Two consequences of earlier work}
+\step{The minus-one endpoint}
+For \(c_n=p^{n+1}-1\), Huang's Fourier identity
+\cite[Theorem~4.1(1)]{H} gives an exact limit. Write
+\(\mu=\int\eta\,d\kappa(\eta)\) for its \(T_p\)-ergodic decomposition.
+In Huang's formula take the two frequencies \(a,-a\) and average over
+\(1,\ldots,N\). Integrating the ergodic formula by bounded convergence gives
+\[
+ \lim_{N\to\infty}\widehat{A_N^c\mu}(a)
+  =\int |\widehat\eta(a)|^2\,d\kappa(\eta)
+  \ \ge\ |\widehat\mu(a)|^2 .
+\]
+A Haar limit forces \(\widehat\mu(a)=0\) for every \(a\ne0\), hence \(\mu=m\).
+Conversely, each multiplier here preserves Haar. Thus \(G_p(c)=\{m\}\).
+This singleton conclusion uses the particular endpoint. Theorem~\ref{thm:near}
+gives nowhere denseness for the general positive-upper-density selector.
+
+\step{Cluster sets for generic sequences}
+Goldstern, Schmeling and Winkler's generic subsequence theorem
+\cite[Theorem~1.3]{GSW} gives the following consequence by finite labeling.
+There is a single residual \(R\subseteq\Seq\) such that for every
+\(c\in R\), every integer \(p\ge2\), and every \(\mu\in\X\),
+\[
+ \Clust_{N\to\infty} A_N^c\mu
+     =\overline{\conv}\{D_t\mu:t=1,2,\ldots\}.
+\]
+The left side consists of weak subsequential limits. The closure on the
+right is weak. For fixed \(p,L\), write each positive integer as \(p^er\)
+with \(p\nmid r\). Label it by \(r\) if \(r\le L\), and by one extra symbol
+otherwise. Every label occurs infinitely often. The cited theorem gives a
+residual set of increasing subsequences for which every probability vector
+on these labels occurs as a limit of empirical frequencies. Intersect over
+the countably many pairs \(p,L\). Deleting a fixed initial list of nonpositive
+terms identifies each corresponding clopen piece of \(\Seq\) with the
+positive-sequence space.
+
+To obtain any finite mixture, choose \(L\) large enough for its reduced
+labels and give the extra symbol weight zero. Since \(D_{p^er}\mu=D_r\mu\),
+the selected averages approach the mixture on every continuous test.
+Closedness gives the entire closed convex hull. Conversely, all averages of
+positive terms belong to the convex hull, and a finite initial list has
+vanishing weight. This reasoning works simultaneously for all input laws.
+
+\step{Scope and contributions}
+Theorems~\ref{thm:rank} and~\ref{thm:near} have written proofs.
+Historical priority for these parameter classifications is unverified.
+Jacob Branch directed the project. OpenAI Codex developed and checked the
+arguments, prepared the manuscript and wrote the Lean supplement. Lean checks
+the minus-one endpoint and its failure of residuality in the full space.
+Whether \(G_2((3^n)_{n\ge0})\) is residual in \(X_2\) remains unresolved.
+
+\begingroup
+\small
+\begin{thebibliography}{5}
+\setlength{\itemsep}{2pt}
+\bibitem{BG} C. Badea and S. Grivaux.
+\href{https://doi.org/10.19086/da.124611}{Around Furstenberg's times \(p\), times \(q\) conjecture: times \(p\)-invariant measures with some large Fourier coefficients}.
+\textit{Discrete Analysis} (2024), Paper No.~10, 31 pp.
+\bibitem{GSW} M. Goldstern, J. Schmeling and R. Winkler.
+\href{https://doi.org/10.1002/1522-2616(200011)219:1\%3C97::AID-MANA97\%3E3.0.CO;2-6}{Metric, fractal dimensional and Baire results on the distribution of subsequences}.
+\textit{Math. Nachr.} \textbf{219} (2000), 97--108.
+See also the \href{https://arxiv.org/pdf/math/0407295\#page=2}{authors' account, \S1.1}.
+\bibitem{H} H. Huang.
+\href{https://doi.org/10.3934/jmd.2017021}{Fourier coefficients of \(\times p\)-invariant measures}.
+\textit{J. Mod. Dyn.} \textbf{11} (2017), 551--562.
+\bibitem{KL} H. Ki and T. Linton.
+\href{https://doi.org/10.4064/fm-144-2-163-179}{Normal numbers and subsets of \(\mathbb N\) with given densities}.
+\textit{Fund. Math.} \textbf{144} (1994), 163--179.
+\bibitem{L} E. Lesigne.
+\href{https://doi.org/10.1017/S014338570000571X}{Un th\'eor\`eme de disjonction de syst\`emes dynamiques et une g\'en\'eralisation du th\'eor\`eme ergodique de Wiener--Wintner}.
+\textit{Ergodic Theory Dynam. Systems} \textbf{10} (1990), 513--521.
+\end{thebibliography}
+\endgroup
+\end{document}
